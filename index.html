@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SehatConnect</title>
+<link rel="icon" href="images/logo.svg">
+<link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<nav><b id="logo"><svg width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+            <rect width="48" height="48" rx="12" fill="#0B5CAD" />
+            <path d="M24 11v26M11 24h26" stroke="#fff" stroke-width="6" />
+            <g fill="#fff">
+                <circle cx="24" cy="11" r="5" />
+                <circle cx="24" cy="37" r="5" />
+                <circle cx="11" cy="24" r="5" />
+                <circle cx="37" cy="24" r="5" />
+            </g>
+            <circle cx="24" cy="24" r="3" fill="#0B5CAD" />
+        </svg><span>Sehat<em>Connect</em></span></b><button type="button" id="burger" class="ghost"
+        aria-expanded="false" aria-controls="links">☰ Menu</button>
+    <div id="links"><button type="button" data-go="home">Home</button>
+        <details class="menu" name="nav">
+            <summary>Doctors</summary>
+            <div><button type="button" data-go="booking">All treatments</button><button type="button"
+                    data-treat="General physician">Stomach pain</button><button type="button"
+                    data-treat="General physician">Fever and flu</button><button type="button"
+                    data-treat="General physician">Headache</button><button type="button"
+                    data-treat="General physician">Diabetes</button><button type="button"
+                    data-treat="General physician">Blood pressure</button><button type="button"
+                    data-treat="Cardiology">Heart check-up</button></div>
+        </details>
+        <details class="menu" name="nav">
+            <summary>Lab tests</summary>
+            <div><button type="button" data-go="search">All lab tests</button><button type="button"
+                    data-test="CBC">CBC</button><button type="button" data-test="HbA1c">HbA1c</button></div>
+        </details>
+        <details class="menu" name="nav">
+            <summary>CT Scan</summary>
+            <div><button type="button" data-test="CT ">All CT scans</button><button type="button"
+                    data-test="CT Brain">CT Brain</button><button type="button" data-test="CT Chest">CT
+                    Chest</button><button type="button" data-test="CT Abdomen">CT Abdomen</button><button type="button"
+                    data-test="CT Sinuses">CT Sinuses</button><button type="button" data-test="CT KUB">CT KUB</button>
+            </div>
+        </details><button type="button" data-go="booking">Book a doctor</button><button type="button" data-go="list">My
+            tokens</button><button type="button" data-go="how">How it works</button><button type="button"
+            data-go="help">Help</button>
+    </div><span id="guest"><button type="button" class="ghost" data-auth="login">Log in</button><button type="button"
+            data-auth="register">Sign up</button></span>
+</nav>
+<header id="home">
+    <h1>Your Healthcare Journey, All in One Place.</h1>
+    <p>Compare lab tests, book a doctor and follow your token live.</p><small>Entries marked DEMO are examples, not real
+        providers or prices. Pictures are illustrations.</small>
+</header>
+<main>
+    <p id="msg" role="status"></p>
+    <div id="cards"><button type="button" data-go="search">Compare lab tests<small>See total prices side by
+                side</small></button><button type="button" data-go="booking">Book a doctor<small>Pick a date and
+                time</small></button><button type="button" data-go="list">Live token tracking<small>See how many are
+                ahead of you</small></button></div>
+    <section>
+        <h2>Compare lab tests</h2>
+        <form id="search"><input name="test" aria-label="Test name" placeholder="Test, e.g. CBC"><input name="city"
+                aria-label="City" placeholder="City"><button>Compare prices</button></form>
+        <ul id="prices"></ul>
+    </section>
+    <section id="auth" hidden>
+        <h2 id="authTitle">Log in</h2>
+        <form id="account"><input name="name" aria-label="Name" placeholder="Name (to register)"><input name="email"
+                type="email" aria-label="Email" placeholder="Email" required><input name="password" type="password"
+                aria-label="Password" placeholder="Password" required><button id="go">Log in</button><button
+                type="button" id="forgot">Reset password</button></form>
+        <p class="join">Are you a hospital or clinic? <a class="cta" href="hospital.html#register">Register here</a></p>
+        <form id="reset" hidden><input name="password" type="password" aria-label="New password"
+                placeholder="New password (8+ characters)" minlength="8" maxlength="128" required><button>Save new
+                password</button></form>
+    </section>
+    <section id="book" hidden>
+        <h2>Book a doctor</h2>
+        <form id="booking"><select name="doctor" aria-label="Doctor"></select><input type="date" name="day"
+                aria-label="Date" required><select name="slot" aria-label="Time"></select><button>Book
+                appointment</button></form>
+    </section>
+    <section id="queue" hidden>
+        <h2>Tokens and live queue</h2>
+        <div id="staff"></div>
+        <ul id="list"></ul>
+        <form id="change"><input name="current" type="password" aria-label="Current password"
+                placeholder="Current password" required><input name="password" type="password" aria-label="New password"
+                placeholder="New password" minlength="8" maxlength="128" required><button>Change password</button>
+        </form><button id="logout">Log out</button>
+    </section>
+    <section id="how">
+        <h2>How it works</h2>
+        <ol>
+            <li>Compare lab test prices. No account is needed.</li>
+            <li>Sign up or log in to book a doctor.</li>
+            <li>Get your token and follow the queue. Waiting times are estimates.</li>
+        </ol>
+    </section>
+    <section id="online">
+        <h2>Book from home</h2><img class="photo" src="images/booking.jpg" width="1344" height="756" loading="lazy"
+            alt="A woman booking a doctor appointment on her laptop">
+        <p><small>Illustration only. Online payment is not available yet.</small></p>
+    </section>
+    <section id="help">
+        <h2>Help</h2>
+        <details>
+            <summary>How do I cancel a booking?</summary>Log in, open My tokens and press Cancel booking. Only bookings
+            still waiting can be cancelled.
+        </details>
+        <details>
+            <summary>Is the price shown final?</summary>Results marked DEMO are examples. Other prices are entered by
+            the hospital or clinic. Each result shows its date.
+        </details>
+        <details>
+            <summary>Can I pay online?</summary>Not yet. Online payment is not available.
+        </details>
+    </section>
+</main>
+<footer>
+    <div class="cols">
+        <div class="brand">
+            <h3>✚ SehatConnect</h3>
+            <p>One Platform. Complete Healthcare Access. Compare lab tests, book doctors and follow your token.</p>
+        </div>
+        <div>
+            <h3>Company</h3><button type="button" data-open="About us">About us</button><button type="button"
+                data-open="Privacy Policy">Privacy Policy</button><button type="button"
+                data-open="Terms and Conditions">Terms and Conditions</button><button type="button"
+                data-open="Medical Disclaimer">Medical Disclaimer</button><button type="button"
+                data-open="Cancellation Policy">Cancellation Policy</button>
+        </div>
+        <div>
+            <h3>Services</h3><button type="button" data-go="search">Compare lab tests</button><button type="button"
+                data-go="booking">Book a doctor</button><button type="button" data-go="list">Live token
+                tracking</button>
+        </div>
+        <div>
+            <h3>Lab tests</h3><button type="button" data-test="CBC">CBC price</button><button type="button"
+                data-test="HbA1c">HbA1c price</button>
+        </div>
+        <div>
+            <h3>Support</h3><a href="plans.html">Plans for hospitals</a><br><a href="hospital.html">Register a hospital
+                or clinic</a><button type="button" data-go="how">How it works</button><button type="button"
+                data-go="help">FAQs</button>
+            <h3 class="app">SehatConnect app</h3><span class="soon">App Store: coming soon</span><span
+                class="soon">Google Play: coming soon</span>
+        </div>
+    </div>
+    <details>
+        <summary>About us</summary>
+        <p>SehatConnect is a healthcare booking platform for Pakistan, currently in testing.</p>
+    </details>
+    <p class="note">Legal texts below are drafts awaiting a lawyer’s review.</p>
+    <details>
+        <summary>Privacy Policy</summary>
+        <p>We collect your name, email and password (stored only as a scrambled hash), and your appointment bookings.
+            Hospitals and clinics also give their name, city, phone number and plan.</p>
+        <p>We use a login cookie and a cookie that remembers you closed the cookie notice. Fonts load from Google, which
+            receives your IP address.</p>
+        <p>The hospital or clinic you book with can see your booking token, time and status. We do not sell your data.
+        </p>
+        <p>To ask for your data to be corrected or deleted, contact us. A contact email will be published before launch.
+        </p>
+    </details>
+    <details>
+        <summary>Terms and Conditions</summary>
+        <p>SehatConnect is in testing. Entries marked DEMO are examples. Other doctors and prices are entered by the
+            hospital or clinic.</p>
+        <p>Give correct information and keep your password private.</p>
+        <p>Waiting times are estimates, not guarantees. You can cancel a booking while it is waiting.</p>
+        <p>Online payment is not available.</p>
+    </details>
+    <details>
+        <summary>Medical Disclaimer</summary>
+        <p>SehatConnect does not diagnose, recommend tests or give treatment advice.</p>
+        <p>In an emergency, call your local emergency service or go to the nearest hospital.</p>
+    </details>
+    <details>
+        <summary>Cancellation Policy</summary>
+        <p>You can cancel a booking while it is waiting. No payments are taken, so no refunds apply.</p>
+    </details>
+    <div class="trust">
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h14v16H5zM9 9h6M9 13h6" />
+            </svg>
+            <p><b>Clear lab prices</b>Total price with home collection</p>
+        </div>
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7v5l3 2" />
+            </svg>
+            <p><b>Live token tracking</b>See how many are ahead of you</p>
+        </div>
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l8 3v5c0 5-3.500 8-8 10-4.500-2-8-5-8-10V6zM9 12l2 2 4-4" />
+            </svg>
+            <p><b>Protected passwords</b>Stored only as a scrambled hash</p>
+        </div>
+    </div>
+    <div class="social"><b>Connect with us (coming soon)</b><span>X
+            (Twitter)</span><span>Facebook</span><span>Instagram</span><span>YouTube</span><span>Email</span><span>LinkedIn</span><span>TikTok</span>
+    </div>
+    <div class="bar"><span>© 2026 SehatConnect. All rights reserved.</span></div>
+</footer>
+<div id="cookie" role="region" aria-label="Cookie notice"><span>We use only the cookies needed to run this
+        site.</span><button type="button" data-open="Privacy Policy">Privacy Policy</button><button type="button"
+        id="cookieOk">OK</button></div>
+<script src="js/app.js"></script>
+
+</html>

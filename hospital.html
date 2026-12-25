@@ -1,0 +1,41 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital and clinic portal | SehatConnect</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<nav><b id="logo"><svg width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0B5CAD"/><path d="M24 11v26M11 24h26" stroke="#fff" stroke-width="6"/><g fill="#fff"><circle cx="24" cy="11" r="5"/><circle cx="24" cy="37" r="5"/><circle cx="11" cy="24" r="5"/><circle cx="37" cy="24" r="5"/></g><circle cx="24" cy="24" r="3" fill="#0B5CAD"/></svg><span>Sehat<em>Connect</em></span></b>
+<div class="pnav"><a href="index.html">Home</a><a href="plans.html">Plans</a><a href="hospital.html">Hospital / clinic</a></div></nav>
+<header>
+<h1>Hospital and clinic portal</h1>
+<p>Register, then manage your doctors, test prices and live queue.</p></header>
+<main class="wide">
+<p id="msg" role="status"></p>
+<div class="pair">
+<section id="login">
+<h2>Log in</h2>
+<form data-api="login"><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" placeholder="Password" aria-label="Password" required><button>Log in</button></form></section>
+<section id="register">
+<h2>Register</h2>
+<form data-api="hospital-register"><input name="hospital" type="text" placeholder="Hospital or clinic name" aria-label="Hospital or clinic name" required><input name="city" type="text" placeholder="City" aria-label="City" required><input name="phone" type="tel" placeholder="Phone" aria-label="Phone" required><input name="name" type="text" placeholder="Your name" aria-label="Your name" required><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password (8+ characters)" required><select name="plan" aria-label="Plan"><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option></select><button>Send for approval</button></form></section></div>
+<div id="panel" hidden>
+<p id="status"></p>
+<section>
+<h2>Doctors</h2>
+<form data-api="hospital-doctor"><input name="name" type="text" placeholder="Doctor name" aria-label="Doctor name" required><input name="specialty" type="text" placeholder="Specialty" aria-label="Specialty" required><input name="fee" type="number" placeholder="Fee (Rs)" aria-label="Fee (Rs)" required><button>Add doctor</button></form>
+<ul id="doctors"></ul></section>
+<section>
+<h2>Test prices</h2>
+<form data-api="hospital-price"><input name="test" type="text" placeholder="Test, e.g. CT Brain" aria-label="Test, e.g. CT Brain" required><input name="price" type="number" placeholder="Price (Rs)" aria-label="Price (Rs)" required><input name="collection" type="number" placeholder="Home collection (Rs, or 0)" aria-label="Home collection (Rs, or 0)" required><button>Add price</button></form>
+<ul id="prices"></ul></section>
+<section>
+<h2>Today’s queue</h2>
+<ul id="queue"></ul></section><button id="logout">Log out</button></div></main>
+<footer>
+<div class="pfoot">
+<div>
+<h3>✚ SehatConnect</h3>
+<p>One Platform. Complete Healthcare Access.</p></div>
+<div class="pnav"><a href="index.html">Home</a><a href="plans.html">Plans</a><a href="hospital.html#register">Register a clinic</a></div></div>
+<p class="note">© 2026 SehatConnect. All rights reserved.</p></footer>
+<script src="js/portal.js"></script></html>
